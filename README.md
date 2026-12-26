@@ -2,11 +2,11 @@
 
 Customer churn prediction dashboard built with Next.js, FastAPI, and scikit-learn. Includes an interactive simulator and risk-based retention recommendations.
 
-![TelcoPulse Dashboard](assets/dashboard1.png)
+![TelcoPulse Dashboard](asset/Dashboard1.png)
 
 |  |  |
 | --- | --- |
-| ![Dashboard 2](assets/dashboard2.png) | ![Dashboard 3](assets/dashboard3.png) |
+| ![Dashboard 2](asset/Dashboard2.png) | ![Dashboard 3](asset/Dashboard3.png) |
 
 ## Features
 
