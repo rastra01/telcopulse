@@ -1,51 +1,60 @@
-# TelcoPulse - Customer Churn Prediction Dashboard
+# TelcoPulse
 
-A web dashboard that predicts telecom customer churn probability
-and recommends retention actions based on risk level.
+Customer churn prediction dashboard built with Next.js, FastAPI, and scikit-learn. Includes an interactive simulator and risk-based retention recommendations.
 
-## Key Finding
+![TelcoPulse Dashboard](assets/dashboard1.png)
 
-Changing only the contract type from month-to-month to a 2-year
-contract drops predicted churn probability from 59.6% to 25.0%
-for the same customer profile. Contract migration is the single
-strongest retention lever in this dataset.
+|  |  |
+| --- | --- |
+| ![Dashboard 2](assets/dashboard2.png) | ![Dashboard 3](assets/dashboard3.png) |
 
 ## Features
 
-- Interactive churn simulator with 16 customer attributes,
-  grouped by impact: key factors, add-on services, and profile
-- Risk classification: HIGH, MEDIUM, and LOW
-- Retention recommendation per risk level, from a 30% discount
-  for high-risk customers to a simple thank-you message for
-  loyal customers, so promo budget is not wasted on customers
-  who are not leaving
+- Churn risk prediction for individual customers
+- Interactive simulator to test how customer attributes affect churn probability
+- Dashboard overview with churn distribution and key metrics
+- Risk table highlighting high-risk customers
+- Retention offer recommendations based on predicted risk level
 
 ## Tech Stack
 
-- Frontend: Next.js, Tailwind CSS
-- Backend: FastAPI
-- Machine learning: scikit-learn (Logistic Regression)
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js, TypeScript, Tailwind CSS |
+| Backend | FastAPI, Python |
+| Machine Learning | scikit-learn, pandas |
+| Dataset | Telco Customer Churn |
 
-## Model
+## Project Structure
 
-- Dataset: Telco Customer Churn (Kaggle), 7,043 customers
-- Algorithm: Logistic Regression
-- Accuracy: 78.5% on the test set
-- Strongest predictors: contract type, tenure, internet service
-- Weakest predictors: gender, phone service
+```
+telcopulse/
+├── backend/        # FastAPI app, training script, trained model
+├── frontend/       # Next.js dashboard
+├── data/           # Dataset
+└── assets/         # Screenshots
+```
 
-Risk thresholds (0.4 and 0.7) are currently heuristic. A next
-step is calibrating them against the predicted probability
-distribution and retention cost.
+## Getting Started
 
-## How to Run
+### Backend
 
-Backend:
-    cd backend
-    pip install -r requirements.txt
-    uvicorn app.main:app --reload
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-Frontend:
-    cd frontend
-    npm install
-    npm run dev
+API runs at `http://localhost:8000`, interactive docs at `http://localhost:8000/docs`.
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Dashboard runs at `http://localhost:3000`.
